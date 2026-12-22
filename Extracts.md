@@ -1,7 +1,7 @@
 # Extracts
 
 > [!TIP]
-> **TL;DR:** `https://ernolf.github.io/mirror/appstore/ext/v1/apps/<id>.json` holds one app with every release the mirror knows of it, from `apps.json` and all platform lists, with its download URL and signature. `downloads.json` holds only the URLs. A consumer that looks at one app fetches one small file instead of lists of up to 22 MB.
+> **TL;DR:** `https://ernolf.github.io/mirror/appstore/ext/v1/apps/<id>.json` holds one app with every release the mirror knows of it, from `apps.json` and all platform lists, with its download URL and signature. `downloads.json` holds only the URLs, `downloads/<id>.json` only those of one app. A consumer that looks at one app fetches one small file instead of lists of up to 22 MB.
 
 ## What they are
 
@@ -11,6 +11,7 @@
 |---|---|
 | `apps/<id>.json` | one app of `apps.json` or `appapi_apps.json`, with all its releases |
 | `downloads.json` | per app, version to download URL |
+| `downloads/<id>.json` | one app of `downloads.json`: version to download URL |
 
 ## `apps/<id>.json`
 
@@ -52,6 +53,14 @@ The mirror knows only what a list carries today, the end-of-life ones from 11.0.
 
 * A nightly release is listed as `<version>-nightly`.
 * Removed releases are left out, and so is an app without a release left. A consumer that needs them reads the file of the app.
+
+## `downloads/<id>.json`
+
+```json
+{ "5.0.3": "https://…", "5.0.4": "https://…" }
+```
+
+The entry of one app in `downloads.json`, for a consumer that needs only the URL of one release, as [nc-integrity-fix](https://github.com/ernolf/ebtb) needs to fetch the release a server runs: spreed, with 383 releases, is 41 KB here, 3 KB with gzip, against 791 KB in `apps/spreed.json`. An app without a release left has no file; a file whose app has none left any longer leaves the site.
 
 ## How they are built
 
