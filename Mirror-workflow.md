@@ -15,7 +15,9 @@ The site serves the files the App Store serves under `https://apps.nextcloud.com
 | `categories.json`, `discover.json`, `platforms.json` | daily | the App Store |
 | `platform/<version>/apps.json` of the end-of-life majors | daily | `EOL_SOURCE` |
 
-`manifest.json` at the root of the site names, per file, its size, its sha256, the ETag and Last-Modified of the answer it came with, the URL that answered and when its content last changed; and per major the version whose list the site holds.
+Beside them, under `appstore/ext/v1/`, the site serves extracts built from them, see [[Extracts]], and at its root a start page, `index.html`, that names what it serves.
+
+`manifest.json` at the root of the site names, per file, its size, its sha256, the ETag and Last-Modified of the answer it came with, the URL that answered and when its content last changed; and per major the version whose list the site holds. The extracts and the start page are listed with their size and sha256.
 
 ## Which platform lists
 
@@ -99,6 +101,7 @@ A run that comes up to five minutes early still finds a file due, so dispatches 
 
 ```sh
 MIRROR_STATE=./state MIRROR_BOOTSTRAP=1 bin/mirror fetch
+MIRROR_STATE=./state bin/mirror extract
 MIRROR_STATE=./state bin/mirror manifest
 ```
 
