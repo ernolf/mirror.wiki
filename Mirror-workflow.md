@@ -12,8 +12,10 @@ The site serves the files the App Store serves under `https://apps.nextcloud.com
 | `apps.json` | every 15 minutes | the App Store |
 | `platform/<version>/apps.json` of the current majors | every 30 minutes, at most two per run | the App Store |
 | `appapi_apps.json` | hourly | the App Store |
-| `categories.json`, `discover.json`, `platforms.json` | daily | the App Store |
-| `platform/<version>/apps.json` of the end-of-life majors | daily | `EOL_SOURCE` |
+| `categories.json`, `discover.json`, `platforms.json` | daily, at night | the App Store |
+| `platform/<version>/apps.json` of the end-of-life majors | daily, at night, at most four per run | the App Store |
+
+The files asked for at night are due within the night window, 01:00 to 05:00 UTC, once half their interval has passed, so that each comes once a night wherever in the window it came the night before. Outside the window they are due only after twice their interval, so that nights without a run do not leave them older than that.
 
 Beside them, under `appstore/ext/v1/`, the site serves extracts built from them, see [[Extracts]], and at its root a start page, `index.html`, that names what it serves.
 
@@ -27,7 +29,7 @@ The list of a major is the one of a single version of it:
 * of each major above them, its newest release, as the tags `v*` of `nextcloud/server` name them;
 * of a major without a release, master included, `<major>.0.0`; the major of master is the first number of `$OC_Version` in its `version.php`.
 
-The choice is made once a day. A source that cannot be read keeps the choice of the run before, and the next run tries again. A list no longer chosen leaves the site.
+The choice is made once a day, at night. A source that cannot be read keeps the choice of the run before, and the next run tries again. A list no longer chosen leaves the site.
 
 ## How it asks
 
@@ -65,12 +67,14 @@ Actions variables (**Settings** → **Secrets and variables** → **Actions** �
 | `INTERVAL_APPS` | `900` | seconds between two requests for `apps.json` |
 | `INTERVAL_CURRENT` | `1800` | the same for each list of a current major |
 | `INTERVAL_APPAPI` | `3600` | the same for `appapi_apps.json` |
-| `INTERVAL_DAILY` | `86400` | the same for `categories.json`, `discover.json`, `platforms.json` and the choice of the lists |
-| `INTERVAL_EOL` | `86400` | the same for each list of an end-of-life major |
+| `INTERVAL_DAILY` | `86400` | the same for `categories.json`, `discover.json`, `platforms.json` and the choice of the lists, at night |
+| `INTERVAL_EOL` | `86400` | the same for each list of an end-of-life major, at night |
 | `CURRENT_PER_RUN` | `2` | lists of current majors asked for per run |
+| `EOL_PER_RUN` | `4` | lists of end-of-life majors asked for per run |
+| `NIGHT_START` | `1` | first hour of the night window, UTC |
+| `NIGHT_END` | `5` | hour the night window ends, UTC; below `NIGHT_START` the window spans midnight, equal to it the whole day is night |
 | `PAUSE_APPSTORE` | `60` | seconds between two requests to the App Store |
 | `BLOCK_SECONDS` | `7200` | seconds without a request to the App Store after a 429 |
-| `EOL_SOURCE` | `https://global-social.net/raw/platform` | base URL of the end-of-life lists, `<base>/<version>/apps.json` |
 | `SITE_SIZE_WARN` | `800000000` | bytes of the site from which a run warns |
 | `SITE_SIZE_ALARM` | `950000000` | bytes of the site from which a run fails before it stores anything |
 | `MIRROR_RUNNER` | `ubuntu-latest` | the runner of the job **fetch** |
