@@ -29,7 +29,7 @@ The list of a major is the one of a single version of it:
 * of each major above them, its newest release, as the tags `v*` of `nextcloud/server` name them;
 * of a major without a release, master included, `<major>.0.0`; the major of master is the first number of `$OC_Version` in its `version.php`.
 
-The choice is made once a day, at night. A source that cannot be read keeps the choice of the run before, and the next run tries again. A list no longer chosen leaves the site.
+With each list the run chooses the tag of `nextcloud/server` its release comes from, for `nc-apps/versions.json`, see [[Extracts]]. The choice is made once a day, at night. A source that cannot be read keeps the choice of the run before, and the next run tries again. A list no longer chosen leaves the site.
 
 ## How it asks
 
@@ -46,7 +46,7 @@ A runner keeps nothing between runs, so the state lives as an asset of two prere
 
 | Release | Asset |
 |---|---|
-| `state` | `state.tar.zst`: the site and `state.json`, with the ETags, times and chosen lists |
+| `state` | `state.tar.zst`: the site and `state.json`, with the ETags, times, chosen lists and their releases |
 | `state-backup` | the same, written first |
 
 * A run stores the state in `state-backup`, reads it back, compares it and only then replaces the one in `state`.
