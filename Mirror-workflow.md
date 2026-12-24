@@ -17,9 +17,9 @@ The site serves the files the App Store serves under `https://apps.nextcloud.com
 
 The files asked for at night are due within the night window, 01:00 to 05:00 UTC, once half their interval has passed, so that each comes once a night wherever in the window it came the night before. Outside the window they are due only after twice their interval, so that nights without a run do not leave them older than that.
 
-Beside them, under `appstore/ext/v1/`, the site serves extracts built from them, see [[Extracts]], and at its root a start page, `index.html`, that names what it serves.
+Beside them, under `appstore/ext/v1/`, the site serves extracts built from them, see [[Extracts]], and at its root a start page, `index.html`, that names what it serves and the tools the site is built with, and `tools.json`, the versions of the tools the last run used, which the start page shows.
 
-`manifest.json` at the root of the site names, per file, its size, its sha256, the ETag and Last-Modified of the answer it came with, the URL that answered and when its content last changed; and per major the version whose list the site holds. The extracts and the start page are listed with their size and sha256.
+`manifest.json` at the root of the site names, per file, its size, its sha256, the ETag and Last-Modified of the answer it came with, the URL that answered and when its content last changed; and per major the version whose list the site holds. The extracts, the start page and `tools.json` are listed with their size and sha256.
 
 ## Which platform lists
 
