@@ -1,7 +1,7 @@
 # Queries
 
 > [!TIP]
-> **TL;DR:** Everything the site serves is plain JSON: `curl` fetches it, `jq` answers the question. `nc-apps/apps/<list>.json` holds the apps there are for one Nextcloud, `nc-apps/versions.json` names the lists and the shipped apps, `apps/<id>.json` holds every release of one app, and `api/v1/` is the App Store API itself, byte for byte. What the extracts hold is on [[Extracts]], what the site serves on [[Mirror workflow]].
+> **TL;DR:** Everything the site serves is plain JSON: `curl` fetches it, `jq` answers the question. `nc-apps/apps/<list>.json` holds the apps there are for one Nextcloud, `nc-apps/versions.json` names the lists and the shipped apps, `apps/<id>.json` holds every release of one app, and `api/v1/` is the App Store API itself, byte for byte. What the extracts hold is on [[Extracts]], what the site serves on [[Mirror workflow]]. The [[Query page]] asks four of these questions in the browser and builds the commands for you.
 
 All examples run in `sh` with `curl`, `jq` 1.6 or later and, for the signatures, `openssl`. Each section builds on the files of [The files](#the-files).
 
