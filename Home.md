@@ -1,4 +1,4 @@
-# mirror
+# <img src="https://cdn.jsdelivr.net/gh/ernolf/mirror@main/img/mirror.svg" alt="" width="48" align="absmiddle"> mirror
 
 A mirror of the Nextcloud App Store and related data, served as static files through GitHub Pages at [ernolf.github.io/mirror](https://ernolf.github.io/mirror/).
 
